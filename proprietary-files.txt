@@ -303,6 +303,9 @@ vendor/firmware/st21nfc_fw7.bin
 # OEM
 vendor/etc/vhw.xml
 
+# Secure processor
+vendor/bin/hw/vendor.qti.hardware.secureprocessor@1.0
+
 # Sensors
 vendor/lib64/sensors.moto.so
 vendor/lib64/sensors.ssc.so
