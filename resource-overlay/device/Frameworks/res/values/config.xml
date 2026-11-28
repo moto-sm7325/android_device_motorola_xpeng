@@ -94,31 +94,38 @@
          This array should have size one greater than the size of the config_autoBrightnessLevels
          array. The brightness values must be non-negative and non-decreasing. This must be
          overridden in platform specific overlays -->
+    <!-- Two changes to the stock curve. The dim end sat at 2 nits (0.4% backlight) at 0 lux,
+         which left the panel almost black in a dark room; 0 lux is now 18 nits (3.9%
+         backlight), the same floor berlin, berlna and tundra use, with 1 and 2 lux lifted to 28
+         and 38 nits so the ramp climbs into the unchanged 50 nits at 5 lux. And the curve held
+         180 nits flat from 150 to 400 lux before jumping to 225 at 500; those three knots now
+         follow a straight 180 -> 225 climb (186, 199, 212 nits).
+         See https://github.com/LineageOS/issues/issues/446 -->
     <array name="config_autoBrightnessDisplayValuesNits">
-        <item>2</item>
-        <item>10</item>
-        <item>20</item>
-        <item>50</item>
-        <item>70</item>
-        <item>85</item>
-        <item>110</item>
-        <item>130</item>
-        <item>150</item>
-        <item>180</item>
-        <item>180</item>
-        <item>180</item>
-        <item>180</item>
-        <item>225</item>
-        <item>270</item>
-        <item>300</item>
-        <item>315</item>
-        <item>330</item>
-        <item>350</item>
-        <item>380</item>
-        <item>420</item>
-        <item>450</item>
-        <item>450</item>
-        <item>450</item>
+        <item>18</item>            <!--  0 - 1 -->
+        <item>28</item>            <!--  1 - 2 -->
+        <item>38</item>            <!--  2 - 5 -->
+        <item>50</item>            <!-- 5 - 10 -->
+        <item>70</item>            <!-- 10 - 29 -->
+        <item>85</item>            <!-- 29 - 50 -->
+        <item>110</item>           <!-- 50 - 90 -->
+        <item>130</item>           <!-- 90 - 100 -->
+        <item>150</item>           <!-- 100 - 150 -->
+        <item>180</item>           <!-- 150 - 200 -->
+        <item>186</item>           <!-- 200 - 300 -->
+        <item>199</item>           <!-- 300 - 400 -->
+        <item>212</item>           <!-- 400 - 500 -->
+        <item>225</item>           <!-- 500 - 800 -->
+        <item>270</item>           <!-- 800 - 1000 -->
+        <item>300</item>           <!-- 1000 - 1300 -->
+        <item>315</item>           <!-- 1300 - 1500 -->
+        <item>330</item>           <!-- 1500 - 1600 -->
+        <item>350</item>           <!-- 1600 - 1800 -->
+        <item>380</item>           <!-- 1800 - 2000 -->
+        <item>420</item>           <!-- 2000 - 3000 -->
+        <item>450</item>           <!-- 3000 - 4000 -->
+        <item>450</item>           <!-- 4000 - 8000 -->
+        <item>450</item>           <!-- 8000+ -->
     </array>
 
     <!-- An array describing the screen's backlight values corresponding to the brightness
